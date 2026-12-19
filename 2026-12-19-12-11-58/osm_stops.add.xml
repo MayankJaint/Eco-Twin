@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-19T12:13:02.730184+05:30 by Eclipse SUMO netconvert 1.29.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <type-files value="${SUMO_HOME}\data\typemap\osmNetconvert.typ.xml,${SUMO_HOME}\data\typemap\osmNetconvertShips.typ.xml,${SUMO_HOME}\data\typemap\osmNetconvertAerialway.typ.xml"/>
+        <osm-files value="osm_bbox.osm.xml.gz"/>
+    </input>
+
+    <output>
+        <output-file value="osm.net.xml.gz"/>
+        <output.street-names value="true"/>
+        <output.original-names value="true"/>
+        <ptstop-output value="osm_stops.add.xml"/>
+        <ptline-output value="osm_ptlines.xml"/>
+        <ptline-clean-up value="true"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.discard-simple value="true"/>
+        <tls.join value="true"/>
+        <tls.guess-signals value="true"/>
+        <tls.default-type value="actuated"/>
+    </tls_building>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <junctions>
+        <junctions.join value="true"/>
+    </junctions>
+
+    <railway>
+        <railway.topology.repair value="true"/>
+    </railway>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="-3869306773" name="Werderscher Markt" lane="-1127602336#1_0" startPos="3.97" endPos="18.97" friendlyPos="true" lines="147"/>
+    <busStop id="-5824647400" name="Französische Straße" lane="-1463158889_0" startPos="3.85" endPos="18.85" friendlyPos="true" lines="147">
+        <access lane="1190781957#1_0" pos="1.25" length="38.49" friendlyPos="1"/>
+        <access lane="1190781957#2_0" pos="0.20" length="37.53" friendlyPos="1"/>
+        <access lane="463898979#0_0" pos="22.06" length="12.53" friendlyPos="1"/>
+        <access lane="463898980#1_0" pos="0.00" length="37.71" friendlyPos="1"/>
+        <access lane="463898981#0_0" pos="22.14" length="11.88" friendlyPos="1"/>
+    </busStop>
+    <busStop id="10884008292" name="U Unter den Linden" lane="194069450#1_0" startPos="40.56" endPos="55.56" friendlyPos="true" lines="147 N6">
+        <access lane="1158551338#0_0" pos="0.00" length="15.87" friendlyPos="1"/>
+        <access lane="1452348650_0" pos="0.00" length="9.45" friendlyPos="1"/>
+        <access lane="196850626#0_0" pos="3.08" length="14.06" friendlyPos="1"/>
+        <access lane="196850626#1_0" pos="0.00" length="14.10" friendlyPos="1"/>
+        <access lane="463898977#3_0" pos="79.54" length="14.65" friendlyPos="1"/>
+    </busStop>
+    <busStop id="271296293" name="Staatsoper" lane="169195795_0" startPos="37.41" endPos="52.41" friendlyPos="true" lines="100 N5 300">
+        <access lane="1446626128#1_0" pos="40.42" length="16.80" friendlyPos="1"/>
+        <access lane="1446626134#0_0" pos="0.30" length="23.71" friendlyPos="1"/>
+        <access lane="1446626134#1_0" pos="0.35" length="8.71" friendlyPos="1"/>
+        <access lane="442389818#2_0" pos="28.71" length="29.97" friendlyPos="1"/>
+        <access lane="442389818#3_0" pos="0.00" length="29.63" friendlyPos="1"/>
+    </busStop>
+    <busStop id="3869306767" name="Französische Straße" lane="35557143_0" startPos="0.00" endPos="15.00" friendlyPos="true" lines="147">
+        <access lane="-1171262820#0_0" pos="0.00" length="37.01" friendlyPos="1"/>
+        <access lane="-1171262821#0_0" pos="0.00" length="42.14" friendlyPos="1"/>
+        <access lane="1171262820#0_0" pos="0.61" length="32.75" friendlyPos="1"/>
+        <access lane="463898979#0_0" pos="37.44" length="12.64" friendlyPos="1"/>
+        <access lane="463898981#0_0" pos="37.53" length="11.88" friendlyPos="1"/>
+    </busStop>
+    <busStop id="3869306771" name="U Unter den Linden" lane="461526152#1_0" startPos="35.73" endPos="50.73" friendlyPos="true" lines="100 N5 300">
+        <access lane="1037130999#1_0" pos="57.60" length="16.93" friendlyPos="1"/>
+        <access lane="1037130999#2_0" pos="0.00" length="16.91" friendlyPos="1"/>
+        <access lane="1170522565_0" pos="0.00" length="10.99" friendlyPos="1"/>
+        <access lane="882389489_0" pos="18.11" length="16.49" friendlyPos="1"/>
+        <access lane="915958620#1_0" pos="52.63" length="17.36" friendlyPos="1"/>
+    </busStop>
+    <busStop id="3869306774" name="Werderscher Markt" lane="1127602336#1_0" startPos="18.41" endPos="33.41" friendlyPos="true" lines="147"/>
+    <busStop id="3870475228" name="Staatsoper" lane="1170522567#0_0" startPos="42.10" endPos="57.10" friendlyPos="true" lines="100 N5 300">
+        <access lane="1171295123#1_0" pos="0.00" length="18.72" friendlyPos="1"/>
+        <access lane="1446616219#1_0" pos="0.00" length="22.78" friendlyPos="1"/>
+        <access lane="1446616220#1_0" pos="0.20" length="18.05" friendlyPos="1"/>
+        <access lane="1446626130_0" pos="0.00" length="21.57" friendlyPos="1"/>
+        <access lane="1446626131_0" pos="0.00" length="8.36" friendlyPos="1"/>
+    </busStop>
+    <trainStop id="7974928190" name="Museumsinsel" lane="942849697_0" startPos="13.38" endPos="213.38" friendlyPos="true" lines="U5">
+        <access lane="-1126465423_0" pos="27.83" length="61.19" friendlyPos="1"/>
+        <access lane="1215085514#1_0" pos="38.60" length="11.71" friendlyPos="1"/>
+        <access lane="1477759678_0" pos="0.00" length="57.66" friendlyPos="1"/>
+        <access lane="803471191#1_0" pos="89.78" length="62.47" friendlyPos="1"/>
+        <access lane="803471191#2_0" pos="11.91" length="50.45" friendlyPos="1"/>
+    </trainStop>
+    <trainStop id="8087330616" name="Unter den Linden" lane="942849696#0_0" startPos="133.74" endPos="333.74" friendlyPos="true">
+        <access lane="1037130999#1_0" pos="48.23" length="17.02" friendlyPos="1"/>
+        <access lane="882389487_0" pos="14.90" length="14.33" friendlyPos="1"/>
+        <access lane="882389488_0" pos="14.59" length="18.23" friendlyPos="1"/>
+        <access lane="882389489_0" pos="14.70" length="9.80" friendlyPos="1"/>
+        <access lane="915958620#1_0" pos="40.73" length="16.80" friendlyPos="1"/>
+    </trainStop>
+    <trainStop id="8090274121" name="Unter den Linden" lane="71326270#1_0" startPos="0.00" endPos="200.00" friendlyPos="true" lines="U5">
+        <access lane="1124928840#0_0" pos="0.00" length="6.69" friendlyPos="1"/>
+        <access lane="1124928840#1_0" pos="0.00" length="32.23" friendlyPos="1"/>
+        <access lane="881611350_0" pos="17.97" length="30.49" friendlyPos="1"/>
+        <access lane="881611351_0" pos="19.67" length="32.36" friendlyPos="1"/>
+        <access lane="882389500_0" pos="17.98" length="31.15" friendlyPos="1"/>
+    </trainStop>
+    <trainStop id="8170769020" name="Unter den Linden" lane="295255789_0" startPos="289.81" endPos="489.81" friendlyPos="true">
+        <access lane="194069449#0_0" pos="0.00" length="15.42" friendlyPos="1"/>
+        <access lane="196850626#1_0" pos="47.58" length="20.30" friendlyPos="1"/>
+        <access lane="196850626#2_0" pos="0.00" length="18.62" friendlyPos="1"/>
+        <access lane="463898977#3_0" pos="23.55" length="9.79" friendlyPos="1"/>
+        <access lane="881606908_0" pos="11.17" length="21.73" friendlyPos="1"/>
+    </trainStop>
+    <trainStop id="8170794617" name="Unter den Linden" lane="169724406_0" startPos="423.20" endPos="623.20" friendlyPos="true">
+        <access lane="1124928840#0_0" pos="0.20" length="21.65" friendlyPos="1"/>
+        <access lane="1124928841#4_0" pos="0.20" length="21.53" friendlyPos="1"/>
+        <access lane="1124928841#5_0" pos="6.04" length="15.76" friendlyPos="1"/>
+        <access lane="1158551333#0_0" pos="3.10" length="22.07" friendlyPos="1"/>
+        <access lane="1158551341#1_0" pos="0.00" length="17.16" friendlyPos="1"/>
+    </trainStop>
+</additional>

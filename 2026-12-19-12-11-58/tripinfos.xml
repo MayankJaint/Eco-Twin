@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-19T12:50:24.976467+05:30 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.net.xml.gz"/>
+        <route-files value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.passenger.trips.xml,C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm_pt.rou.xml"/>
+        <additional-files value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.poly.xml.gz,C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm_stops.add.xml,C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\output.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\tripinfos.xml"/>
+        <stop-output value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\stopinfos.xml"/>
+        <statistic-output value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\stats.xml"/>
+    </output>
+
+    <time>
+        <step-length value="1.0"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <tls.actuated.jam-threshold value="30"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.adaptation-interval value="10"/>
+    </routing>
+
+    <report>
+        <verbose value="true"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="58787"/>
+    </traci_server>
+
+    <gui_only>
+        <gui-settings-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.view.xml"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="veh0" depart="0.00" departLane="-194069450#0_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="88.00" arrivalLane="-474362271_0" arrivalPos="10.69" arrivalSpeed="8.56" duration="88.00" routeLength="780.37" waitingTime="4.00" waitingCount="1" stopTime="0.00" timeLoss="17.38" rerouteNo="1" devices="tripinfo_veh0 routing_veh0" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
+</tripinfos>
