@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from pathlib import Path
+from dashboard.charts import show_dashboard
+from dashboard.heatmap import show_heatmap
 
 st.set_page_config(page_title="EcoTwin | Pollution Monitor", page_icon="", layout="wide")
 
@@ -10,6 +12,8 @@ st.write("A starter module for viewing pollution levels across a simulated city 
 
 data_path = Path(__file__).parent / "data" / "pollution_data.csv"
 df = pd.read_csv(data_path)
+show_dashboard(df)
+show_heatmap(df)
 
 st.subheader("City pollution overview")
 c1, c2, c3 = st.columns(3)
