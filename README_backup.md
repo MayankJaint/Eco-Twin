@@ -13,9 +13,9 @@ It reads simulation measurements from a CSV file, calculates percentage changes,
 
 > **Important:** The included CSV contains illustrative demonstration values only. They are not real SUMO results and must not be presented as experimental findings. Replace them with actual measurements from your team's simulation before reporting results.
 
-## Where this fits in the EcoTwin project
+### Where this fits in the EcoTwin project##
 
-The project README describes:
+##The project README describes:
 1. SUMO traffic simulation
 2. Vehicle-level emission estimates and a simplified spatial pollution-dispersal model
 3. A Gymnasium-compatible reinforcement-learning environment
@@ -26,7 +26,7 @@ This evaluation module is an additional analysis component. It does not replace 
 
 ## Folder structure
 
-```text
+``##`text
 ecotwin-evaluation-module/
 ├── data/
 │   └── sample_results.csv
@@ -53,7 +53,7 @@ Open a terminal in this project folder.
 python -m venv .venv
 ```
 
-Activate the environment:
+## Activate the environment:
 
 **Windows**
 ```bash
