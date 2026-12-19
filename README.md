@@ -1,5 +1,5 @@
 
-# EcoTwin – Smart Urban Pollution Management
+# EcoTwin – Smart Urban Pollution Management And Dashboard
 
 ## About the Project
 
