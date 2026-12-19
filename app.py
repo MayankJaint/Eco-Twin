@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.express as px
 from pathlib import Path
 
-st.set_page_config(page_title="EcoTwin | Pollution Monitor", page_icon="🌱", layout="wide")
+st.set_page_config(page_title="EcoTwin | Pollution Monitor", page_icon="", layout="wide")
 
 st.title("EcoTwin – Pollution Monitoring")
 st.write("A starter module for viewing pollution levels across a simulated city grid.")
