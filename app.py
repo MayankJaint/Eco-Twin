@@ -5,7 +5,7 @@ from pathlib import Path
 
 st.set_page_config(page_title="EcoTwin | Pollution Monitor", page_icon="🌱", layout="wide")
 
-st.title("🌱 EcoTwin – Pollution Monitoring")
+st.title("EcoTwin – Pollution Monitoring")
 st.write("A starter module for viewing pollution levels across a simulated city grid.")
 
 data_path = Path(__file__).parent / "data" / "pollution_data.csv"
