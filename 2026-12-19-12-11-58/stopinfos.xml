@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21T13:53:56.960871+05:30 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="2026-12-19-12-11-58\osm.net.xml.gz"/>
+        <route-files value="2026-12-19-12-11-58\osm.passenger.trips.xml,2026-12-19-12-11-58\osm_pt.rou.xml"/>
+        <additional-files value="2026-12-19-12-11-58\osm.poly.xml.gz,2026-12-19-12-11-58\osm_stops.add.xml,2026-12-19-12-11-58\output.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="2026-12-19-12-11-58\tripinfos.xml"/>
+        <stop-output value="2026-12-19-12-11-58\stopinfos.xml"/>
+        <statistic-output value="2026-12-19-12-11-58\stats.xml"/>
+    </output>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <tls.actuated.jam-threshold value="30"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.adaptation-interval value="10"/>
+    </routing>
+
+    <report>
+        <verbose value="true"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="50832"/>
+    </traci_server>
+
+    <gui_only>
+        <gui-settings-file value="2026-12-19-12-11-58\osm.view.xml"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
+    <stopinfo id="pt_bus_100:1.0" type="pt_bus" lane="461526152#1_0" pos="50.73" parking="0" started="21.00" ended="58.00" delay="0.00" busStop="3869306771" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_147:0.0" type="pt_bus" lane="-1127602336#1_0" pos="18.97" parking="0" started="23.00" ended="59.00" delay="0.00" busStop="-3869306773" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_100:0.0" type="pt_bus" lane="169195795_0" pos="52.41" parking="0" started="47.00" ended="74.00" delay="0.00" busStop="271296293" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_100:1.0" type="pt_bus" lane="1170522567#0_0" pos="57.07" parking="0" started="112.00" ended="145.00" delay="0.00" busStop="3870475228" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_147:0.0" type="pt_bus" lane="-1463158889_0" pos="18.82" parking="0" started="118.00" ended="150.00" delay="0.00" busStop="-5824647400" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_subway_U5:0.0" type="pt_subway" lane="942849696#0_0" pos="333.72" parking="0" started="149.00" ended="184.00" delay="0.00" busStop="8087330616" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_147:0.0" type="pt_bus" lane="194069450#1_0" pos="55.56" parking="0" started="186.00" ended="207.00" delay="0.00" busStop="10884008292" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_subway_U5:1.0" type="pt_subway" lane="942849697_0" pos="213.38" parking="0" started="184.00" ended="216.00" delay="0.00" busStop="7974928190" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+</stops>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-19T12:13:02.731216+05:30 by Eclipse SUMO netconvert 1.29.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <type-files value="${SUMO_HOME}\data\typemap\osmNetconvert.typ.xml,${SUMO_HOME}\data\typemap\osmNetconvertShips.typ.xml,${SUMO_HOME}\data\typemap\osmNetconvertAerialway.typ.xml"/>
+        <osm-files value="osm_bbox.osm.xml.gz"/>
+    </input>
+
+    <output>
+        <output-file value="osm.net.xml.gz"/>
+        <output.street-names value="true"/>
+        <output.original-names value="true"/>
+        <ptstop-output value="osm_stops.add.xml"/>
+        <ptline-output value="osm_ptlines.xml"/>
+        <ptline-clean-up value="true"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.discard-simple value="true"/>
+        <tls.join value="true"/>
+        <tls.guess-signals value="true"/>
+        <tls.default-type value="actuated"/>
+    </tls_building>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <junctions>
+        <junctions.join value="true"/>
+    </junctions>
+
+    <railway>
+        <railway.topology.repair value="true"/>
+    </railway>
+
+</netconvertConfiguration>
+-->
+
+<ptLines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/ptlines_file.xsd">
+    <ptLine id="1900690" name="Bus 100: S+U Alexanderplatz =&gt; S+U Zoologischer Garten" line="100" type="bus" vClass="bus" color="149,39,110" completeness="0.06" missingBefore="4" missingAfter="13">
+        <route edges="4611699 1149417521#1 169195795 1217865061#0 1217865061#1 1113726463#1 1077923225#0 882389494#1 340498988#0"/>
+        <busStop id="271296293" name="Staatsoper"/>
+    </ptLine>
+    <ptLine id="1900691" name="Bus 100: S+U Zoologischer Garten =&gt; S+U Alexanderplatz" line="100" type="bus" vClass="bus" color="149,39,110" completeness="0.11" missingBefore="13" missingAfter="3">
+        <route edges="461526152#1 1126234503#0 1126237668#1 1079495669#0 1079495669#1 340498982#1 340498982#2 1170522567#0 1170522567#1 251884680#0 251884680#1"/>
+        <busStop id="3869306771" name="U Unter den Linden"/>
+        <busStop id="3870475228" name="Staatsoper"/>
+    </ptLine>
+    <ptLine id="2203525" name="Bus 147: S Ostbahnhof =&gt; U Leopoldplatz" line="147" type="bus" vClass="bus" color="149,39,110" completeness="0.11" missingBefore="9" missingAfter="16">
+        <route edges="-1423958086#1 -23755950 -1127602336#1 -66071366#1 -1463683611 -1463683612#1 -1463683612#0 -1426897602#0 -1426897598#0 -1463158888#1 -35557143 -1463158889 -196850605#0 196850609#0 196850609#1 196850609#2 1427117337 1427117336#3 194069450#0 194069450#1"/>
+        <busStop id="-3869306773" name="Werderscher Markt"/>
+        <busStop id="-5824647400" name="Französische Straße"/>
+        <busStop id="10884008292" name="U Unter den Linden"/>
+    </ptLine>
+    <ptLine id="2211984" name="Bus N5: Hellersdorf, Riesaer Straße =&gt; S+U Hauptbahnhof" line="N5" type="bus" vClass="bus" period="1800" nightService="only" completeness="0.02" missingBefore="40" missingAfter="6">
+        <route edges="4611699 1149417521#1 169195795 1217865061#0 1217865061#1 1113726463#1 1077923225#0 882389494#1 340498988#0"/>
+        <busStop id="271296293" name="Staatsoper"/>
+    </ptLine>
+    <ptLine id="2211985" name="Bus N5: S+U Hauptbahnhof =&gt; Hellersdorf, Riesaer Straße" line="N5" type="bus" vClass="bus" period="1800" nightService="only" completeness="0.04" missingBefore="5" missingAfter="38">
+        <route edges="461526152#1 1126234503#0 1126237668#1 1079495669#0 1079495669#1 340498982#1 340498982#2 1170522567#0 1170522567#1 251884680#0 251884680#1"/>
+        <busStop id="3869306771" name="U Unter den Linden"/>
+        <busStop id="3870475228" name="Staatsoper"/>
+    </ptLine>
+    <ptLine id="2227743" name="U5: U Hauptbahnhof =&gt; U Hönow" line="U5" type="subway" vClass="subway" period="300" color="126,83,48" completeness="0.04" missingBefore="3" missingAfter="22">
+        <busStop id="8087330616" name="Unter den Linden"/>
+    </ptLine>
+    <ptLine id="2227744" name="U5: U Hönow =&gt; U Hauptbahnhof" line="U5" type="subway" vClass="subway" period="300" color="126,83,48" completeness="0.08" missingBefore="21" missingAfter="3">
+        <route edges="942849697 71326270#0 71326270#1"/>
+        <busStop id="7974928190" name="Museumsinsel"/>
+        <busStop id="8090274121" name="Unter den Linden"/>
+    </ptLine>
+    <ptLine id="2679163" name="U6: U Alt-Mariendorf =&gt; U Alt-Tegel" line="U6" type="subway" vClass="subway" period="300" color="140,109,171" completeness="0.04" missingBefore="12" missingAfter="11">
+        <busStop id="8170794617" name="Unter den Linden"/>
+    </ptLine>
+    <ptLine id="2679164" name="U6: U Alt-Tegel =&gt; U Alt-Mariendorf" line="U6" type="subway" vClass="subway" period="300" color="140,109,171" completeness="0.04" missingBefore="11" missingAfter="12">
+        <busStop id="8170769020" name="Unter den Linden"/>
+    </ptLine>
+    <ptLine id="3353027" name="Bus N6: U Alt-Mariendorf =&gt; U Alt-Tegel" line="N6" type="bus" vClass="bus" nightService="only" color="89,91,98" completeness="0.02" missingBefore="20" missingAfter="26">
+        <route edges="-1190781965 -196850605#0 196850609#0 196850609#1 196850609#2 1427117337 1427117336#3 194069450#0 194069450#1"/>
+        <busStop id="10884008292" name="U Unter den Linden"/>
+    </ptLine>
+    <ptLine id="6622626" name="Bus 147: U Leopoldplatz =&gt; S Ostbahnhof" line="147" type="bus" vClass="bus" color="149,39,110" completeness="0.07" missingBefore="17" missingAfter="9">
+        <route edges="-1448681854#0 -194069450#0 -882389497 -1427117336#0 171423001#0 171423001#1 171423001#2 1190781964 1190781963#1 35557143 1463158888#1 1463158890 1426897598#3 1426897601#1 1463683612#1 1494458179 66071366#0 1127602336#1 23755950 1423958086#0"/>
+        <busStop id="3869306767" name="Französische Straße"/>
+        <busStop id="3869306774" name="Werderscher Markt"/>
+    </ptLine>
+    <ptLine id="9884615" name="Bus 300: S+U Warschauer Straße =&gt; Tiergarten, Philharmonie Süd" line="300" type="bus" vClass="bus" color="149,39,110" completeness="0.05" missingBefore="13" missingAfter="7">
+        <route edges="4611699 1149417521#1 169195795 1217865061#0 1217865061#1 1113726463#1 1077923225#0 882389494#1 340498988#0"/>
+        <busStop id="271296293" name="Staatsoper"/>
+    </ptLine>
+    <ptLine id="9884616" name="Bus 300: Tiergarten, Philharmonie Süd =&gt; S+U Warschauer Straße" line="300" type="bus" vClass="bus" color="149,39,110" completeness="0.09" missingBefore="7" missingAfter="14">
+        <route edges="461526152#1 1126234503#0 1126237668#1 1079495669#0 1079495669#1 340498982#1 340498982#2 1170522567#0 1170522567#1 251884680#0 251884680#1"/>
+        <busStop id="3869306771" name="U Unter den Linden"/>
+        <busStop id="3870475228" name="Staatsoper"/>
+    </ptLine>
+</ptLines>

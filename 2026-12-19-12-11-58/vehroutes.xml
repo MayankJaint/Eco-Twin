@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-19T12:13:06.467608+05:30 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.net.xml.gz"/>
+        <route-files value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\trips.trips.xml"/>
+        <additional-files value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm_stops.add.xml"/>
+    </input>
+
+    <output>
+        <vehroute-output value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\vehroutes.xml"/>
+        <stop-output value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\stopinfos.xml"/>
+    </output>
+
+    <time>
+        <begin value="0.0"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <time-to-teleport.disconnected value="0"/>
+        <default.departspeed value="0"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-interval value="0"/>
+    </routing>
+
+    <report>
+        <aggregate-warnings value="5"/>
+        <error-log value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\trips.trips.xml.errorlog"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="0_bus_100:0" type="pt_bus" depart="15.00" departLane="0" arrival="108.00">
+        <route edges="4611699 1149417521#1 169195795 1217865061#0 1217865061#1 1113726463#1 1077923225#0 882389494#1 340498988#0"/>
+        <stop busStop="271296293" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="1_bus_100:1" type="pt_bus" depart="15.00" departLane="0" arrival="161.00">
+        <route edges="461526152#1 1126234503#0 1126237668#1 1079495669#0 1079495669#1 340498982#1 340498982#2 1170522567#0 1170522567#1 251884680#0 251884680#1"/>
+        <stop busStop="3869306771" duration="30.00"/>
+        <stop busStop="3870475228" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="5_subway_U5:0" type="pt_subway" depart="133.00" departLane="0" arrival="184.00">
+        <route edges="942849696#0"/>
+        <stop busStop="8087330616" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="2_bus_147:0" type="pt_bus" depart="17.00" departLane="0" arrival="207.00">
+        <route edges="-1423958086#1 -23755950 -1127602336#1 -66071366#1 -1463683611 -1463683612#1 -1463683612#0 -1426897602#0 -1426897598#0 -1463158888#1 -35557143 -1463158889 -196850605#0 196850609#0 196850609#1 196850609#2 1427117337 1427117336#3 194069450#0 194069450#1"/>
+        <stop busStop="-3869306773" duration="30.00"/>
+        <stop busStop="-5824647400" duration="30.00"/>
+        <stop busStop="10884008292" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="7_subway_U6:0" type="pt_subway" depart="253.00" departLane="0" arrival="320.00">
+        <route edges="169724406"/>
+        <stop busStop="8170794617" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="6_subway_U5:1" type="pt_subway" depart="165.00" departLane="0" arrival="323.00">
+        <route edges="942849697 71326270#0 71326270#1"/>
+        <stop busStop="7974928190" duration="30.00"/>
+        <stop busStop="8090274121" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="8_subway_U6:1" type="pt_subway" depart="303.00" departLane="0" arrival="377.00">
+        <route edges="295255789"/>
+        <stop busStop="8170769020" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="11_bus_300:0" type="pt_bus" depart="441.00" departLane="0" arrival="545.00">
+        <route edges="4611699 1149417521#1 169195795 1217865061#0 1217865061#1 1113726463#1 1077923225#0 882389494#1 340498988#0"/>
+        <stop busStop="271296293" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="10_bus_147:1" type="pt_bus" depart="406.00" departLane="0" arrival="574.00">
+        <route edges="-1448681854#0 -194069450#0 -882389497 -1427117336#0 171423001#0 171423001#1 171423001#2 1190781964 1190781963#1 35557143 1463158888#1 1463158890 1426897598#3 1426897601#1 1463683612#1 1494458179 66071366#0 1127602336#1 23755950 1423958086#0"/>
+        <stop busStop="3869306767" duration="30.00"/>
+        <stop busStop="3869306774" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="12_bus_300:1" type="pt_bus" depart="535.00" departLane="0" arrival="685.00">
+        <route edges="461526152#1 1126234503#0 1126237668#1 1079495669#0 1079495669#1 340498982#1 340498982#2 1170522567#0 1170522567#1 251884680#0 251884680#1"/>
+        <stop busStop="3869306771" duration="30.00"/>
+        <stop busStop="3870475228" duration="30.00"/>
+    </vehicle>
+
+</routes>

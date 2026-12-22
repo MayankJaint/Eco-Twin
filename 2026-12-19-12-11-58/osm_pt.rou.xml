@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-19 12:13:06.676585 by Eclipse SUMO osmWebWizard.py v1_29_0+0000-ce0d1696109
+<configuration>
+    <net-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.net.xml.gz"/>
+    <ptlines-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm_ptlines.xml"/>
+    <ptstops-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm_stops.add.xml"/>
+    <output-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm_pt.rou.xml"/>
+    <stopinfos-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\stopinfos.xml"/>
+    <routes-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\vehroutes.xml"/>
+    <trips-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\trips.trips.xml"/>
+    <min-stops value="0"/>
+    <extend-to-fringe value="True"/>
+    <random-begin value="True"/>
+    <seed value="42"/>
+    <ignore-errors value="True"/>
+    <types value="bus,tram,subway,light_rail,train,trolleybus,monorail,minibus,share_taxi,ferry,aerialway"/>
+    <vtype-prefix value="pt_"/>
+    <verbose value="True"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="pt_bus" vClass="bus"/>
+    <vType id="pt_tram" vClass="tram"/>
+    <vType id="pt_train" vClass="rail"/>
+    <vType id="pt_subway" vClass="subway"/>
+    <vType id="pt_light_rail" vClass="rail_urban"/>
+    <vType id="pt_monorail" vClass="rail_urban"/>
+    <vType id="pt_trolleybus" vClass="bus"/>
+    <vType id="pt_minibus" vClass="bus"/>
+    <vType id="pt_share_taxi" vClass="taxi"/>
+    <vType id="pt_aerialway" vClass="cable_car" length="2.5" width="2" personCapacity="4"/>
+    <vType id="pt_ferry" vClass="ship"/>
+    <route id="pt_bus_100:0" color="149,39,110" edges="4611699 1149417521#1 169195795 1217865061#0 1217865061#1 1113726463#1 1077923225#0 882389494#1 340498988#0" >
+        <stop busStop="271296293" duration="20" until="59.0"/> <!-- Staatsoper -->
+    </route>
+    <route id="pt_bus_100:1" color="149,39,110" edges="461526152#1 1126234503#0 1126237668#1 1079495669#0 1079495669#1 340498982#1 340498982#2 1170522567#0 1170522567#1 251884680#0 251884680#1" >
+        <stop busStop="3869306771" duration="20" until="43.0"/> <!-- U Unter den Linden -->
+        <stop busStop="3870475228" duration="20" until="130.0"/> <!-- Staatsoper -->
+    </route>
+    <route id="pt_bus_147:0" color="149,39,110" edges="-1423958086#1 -23755950 -1127602336#1 -66071366#1 -1463683611 -1463683612#1 -1463683612#0 -1426897602#0 -1426897598#0 -1463158888#1 -35557143 -1463158889 -196850605#0 196850609#0 196850609#1 196850609#2 1427117337 1427117336#3 194069450#0 194069450#1" >
+        <stop busStop="-3869306773" duration="20" until="42.0"/> <!-- Werderscher Markt -->
+        <stop busStop="-5824647400" duration="20" until="133.0"/> <!-- Französische Straße -->
+        <stop busStop="10884008292" duration="20" until="190.0"/> <!-- U Unter den Linden -->
+    </route>
+    <route id="pt_bus_147:1" color="149,39,110" edges="-1448681854#0 -194069450#0 -882389497 -1427117336#0 171423001#0 171423001#1 171423001#2 1190781964 1190781963#1 35557143 1463158888#1 1463158890 1426897598#3 1426897601#1 1463683612#1 1494458179 66071366#0 1127602336#1 23755950 1423958086#0" >
+        <stop busStop="3869306767" duration="20" until="73.0"/> <!-- Französische Straße -->
+        <stop busStop="3869306774" duration="20" until="159.0"/> <!-- Werderscher Markt -->
+    </route>
+    <route id="pt_bus_300:0" color="149,39,110" edges="4611699 1149417521#1 169195795 1217865061#0 1217865061#1 1113726463#1 1077923225#0 882389494#1 340498988#0" >
+        <stop busStop="271296293" duration="20" until="70.0"/> <!-- Staatsoper -->
+    </route>
+    <route id="pt_bus_300:1" color="149,39,110" edges="461526152#1 1126234503#0 1126237668#1 1079495669#0 1079495669#1 340498982#1 340498982#2 1170522567#0 1170522567#1 251884680#0 251884680#1" >
+        <stop busStop="3869306771" duration="20" until="41.0"/> <!-- U Unter den Linden -->
+        <stop busStop="3870475228" duration="20" until="134.0"/> <!-- Staatsoper -->
+    </route>
+    <route id="pt_subway_U5:0" color="126,83,48" edges="942849696#0" >
+        <stop busStop="8087330616" duration="20" until="51.0"/> <!-- Unter den Linden -->
+    </route>
+    <route id="pt_subway_U5:1" color="126,83,48" edges="942849697 71326270#0 71326270#1" >
+        <stop busStop="7974928190" duration="20" until="51.0"/> <!-- Museumsinsel -->
+        <stop busStop="8090274121" duration="20" until="141.0"/> <!-- Unter den Linden -->
+    </route>
+    <route id="pt_subway_U6:0" color="140,109,171" edges="169724406" >
+        <stop busStop="8170794617" duration="20" until="60.0"/> <!-- Unter den Linden -->
+    </route>
+    <route id="pt_subway_U6:1" color="140,109,171" edges="295255789" >
+        <stop busStop="8170769020" duration="20" until="57.0"/> <!-- Unter den Linden -->
+    </route>
+    <flow id="pt_bus_100:0" type="pt_bus" route="pt_bus_100:0" begin="15.0" end="3615.0" period="600" line="100:0" >
+        <param key="name" value="Bus 100: S+U Alexanderplatz =&gt; S+U Zoologischer Garten"/>
+        <param key="completeness" value="0.06"/>
+    </flow>
+    <flow id="pt_bus_147:1" type="pt_bus" route="pt_bus_147:1" begin="406.0" end="4006.0" period="600" line="147:1" >
+        <param key="name" value="Bus 147: U Leopoldplatz =&gt; S Ostbahnhof"/>
+        <param key="completeness" value="0.07"/>
+    </flow>
+    <flow id="pt_bus_300:0" type="pt_bus" route="pt_bus_300:0" begin="441.0" end="4041.0" period="600" line="300:0" >
+        <param key="name" value="Bus 300: S+U Warschauer Straße =&gt; Tiergarten, Philharmonie Süd"/>
+        <param key="completeness" value="0.05"/>
+    </flow>
+    <flow id="pt_bus_300:1" type="pt_bus" route="pt_bus_300:1" begin="535.0" end="4135.0" period="600" line="300:1" >
+        <param key="name" value="Bus 300: Tiergarten, Philharmonie Süd =&gt; S+U Warschauer Straße"/>
+        <param key="completeness" value="0.09"/>
+    </flow>
+    <flow id="pt_bus_100:1" type="pt_bus" route="pt_bus_100:1" begin="15.0" end="3615.0" period="600" line="100:1" >
+        <param key="name" value="Bus 100: S+U Zoologischer Garten =&gt; S+U Alexanderplatz"/>
+        <param key="completeness" value="0.11"/>
+    </flow>
+    <flow id="pt_bus_147:0" type="pt_bus" route="pt_bus_147:0" begin="17.0" end="3617.0" period="600" line="147:0" >
+        <param key="name" value="Bus 147: S Ostbahnhof =&gt; U Leopoldplatz"/>
+        <param key="completeness" value="0.11"/>
+    </flow>
+    <flow id="pt_subway_U5:0" type="pt_subway" route="pt_subway_U5:0" begin="133.0" end="3733.0" period="300" line="U5:0" >
+        <param key="name" value="U5: U Hauptbahnhof =&gt; U Hönow"/>
+        <param key="completeness" value="0.04"/>
+    </flow>
+    <flow id="pt_subway_U5:1" type="pt_subway" route="pt_subway_U5:1" begin="165.0" end="3765.0" period="300" line="U5:1" >
+        <param key="name" value="U5: U Hönow =&gt; U Hauptbahnhof"/>
+        <param key="completeness" value="0.08"/>
+    </flow>
+    <flow id="pt_subway_U6:0" type="pt_subway" route="pt_subway_U6:0" begin="253.0" end="3853.0" period="300" line="U6:0" >
+        <param key="name" value="U6: U Alt-Mariendorf =&gt; U Alt-Tegel"/>
+        <param key="completeness" value="0.04"/>
+    </flow>
+    <flow id="pt_subway_U6:1" type="pt_subway" route="pt_subway_U6:1" begin="303.0" end="3903.0" period="300" line="U6:1" >
+        <param key="name" value="U6: U Alt-Tegel =&gt; U Alt-Mariendorf"/>
+        <param key="completeness" value="0.04"/>
+    </flow>
+</routes>
