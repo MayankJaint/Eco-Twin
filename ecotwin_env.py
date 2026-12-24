@@ -1,8 +1,4 @@
-"""First EcoTwin Gymnasium environment: one SUMO traffic light.
-
-Actions: 0=keep timing, 1=extend active green by 5s, 2=shorten active
-green by 5s. SUMO's yellow/all-red phases are never skipped.
-"""
+"""Gymnasium environment controlling one SUMO traffic light with PPO."""
 import os
 import sys
 from pathlib import Path
@@ -11,37 +7,59 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
+from config_loader import load_config, resolve_project_path
 from ecotwin_core import EcoTwinEnvironment, VehicleData
 from reward_function import calculate_reward
-
-CONFIG = Path("2026-12-19-12-11-58/osm.sumocfg")
-TLS_ID = "cluster_10287056976_10287057006_25664779_25664841_#4more"
-
 
 class EcoTwinEnv(gym.Env):
     metadata = {"render_modes": []}
 
-    def __init__(self, config_path=CONFIG, tls_id=TLS_ID,
-                 control_interval=5, episode_seconds=600, gui=False):
+    def __init__(self, config_path=None, tls_id=None, control_interval=None,
+                 episode_seconds=None, gui=None):
         super().__init__()
-        self.config_path = Path(config_path)
-        self.tls_id = tls_id
-        self.control_interval = int(control_interval)
-        self.episode_seconds = int(episode_seconds)
-        self.gui = gui
+        self.config = load_config(config_path)
+        sim = self.config.get("simulation", {})
+        obs_cfg = self.config.get("observation", {})
+        signal_cfg = self.config.get("traffic_light", {})
+
+        sumo_value = sim.get("sumo_config", "2026-12-19-12-11-58/osm.sumocfg")
+        self.config_path = resolve_project_path(sumo_value)
+        self.tls_id = tls_id or sim.get("tls_id")
+        self.control_interval = int(
+            sim.get("control_interval", 5) if control_interval is None else control_interval
+        )
+        self.episode_seconds = int(
+            sim.get("episode_seconds", 600) if episode_seconds is None else episode_seconds
+        )
+        self.gui = bool(sim.get("gui", False) if gui is None else gui)
+        self.step_length = float(sim.get("step_length_seconds", 1.0))
+        self.obs_cfg = obs_cfg
+        self.signal_cfg = signal_cfg
+
+        if self.control_interval <= 0 or self.episode_seconds <= 0:
+            raise ValueError("control_interval and episode_seconds must be positive.")
+        if self.step_length <= 0:
+            raise ValueError("step_length_seconds must be positive.")
         if not self.config_path.is_file():
             raise FileNotFoundError(f"SUMO config not found: {self.config_path}")
 
         self.action_space = spaces.Discrete(3)
-        # 5 scalar traffic features + 100 grid cells + 8 phase flags + timer.
-        self.observation_space = spaces.Box(0, 1, shape=(114,), dtype=np.float32)
+        phase_slots = int(obs_cfg.get("phase_slots", 8))
+        rows = int(self.config.get("pollution", {}).get("grid_rows", 10))
+        cols = int(self.config.get("pollution", {}).get("grid_cols", 10))
+        self.observation_space = spaces.Box(
+            0, 1, shape=(5 + rows * cols + phase_slots + 1,), dtype=np.float32
+        )
+
         home = os.environ.get("SUMO_HOME")
         if not home:
             raise RuntimeError("SUMO_HOME is not set.")
-        sys.path.append(str(Path(home) / "tools"))
+        tools_dir = str(Path(home) / "tools")
+        if tools_dir not in sys.path:
+            sys.path.append(tools_dir)
         import traci
         self.traci = traci
-        self.core = EcoTwinEnvironment()
+        self.core = EcoTwinEnvironment(config=self.config)
         self.started = False
         self.elapsed = 0
 
@@ -49,7 +67,8 @@ class EcoTwinEnv(gym.Env):
         if self.started:
             self.traci.close()
         binary = "sumo-gui" if self.gui else "sumo"
-        cmd = [binary, "-c", str(self.config_path), "--no-step-log", "true"]
+        cmd = [binary, "-c", str(self.config_path), "--step-length",
+               str(self.step_length), "--no-step-log", "true"]
         if seed is not None:
             cmd += ["--seed", str(int(seed))]
         self.traci.start(cmd)
@@ -73,23 +92,31 @@ class EcoTwinEnv(gym.Env):
         return result, speeds, stopped
 
     def _obs(self, vehicles, speeds, stopped):
+        cfg = self.obs_cfg
         n = len(vehicles)
         wait = np.mean([v.waiting_time for v in vehicles]) if n else 0.0
         phase = self.traci.trafficlight.getPhase(self.tls_id)
         phases = self.traci.trafficlight.getAllProgramLogics(self.tls_id)[0].phases
-        onehot = np.zeros(8, dtype=np.float32)
-        if 0 <= phase < min(8, len(phases)):
+        slots = int(cfg.get("phase_slots", 8))
+        onehot = np.zeros(slots, dtype=np.float32)
+        if 0 <= phase < min(slots, len(phases)):
             onehot[phase] = 1.0
         remaining = max(0.0, self.traci.trafficlight.getNextSwitch(self.tls_id)
                         - self.traci.simulation.getTime())
         scalars = np.array([
-            min(n / 50, 1), min((np.mean(speeds) if speeds else 0) / 20, 1),
-            min(wait / 60, 1), stopped / max(n, 1),
-            min(sum(v.co2_mg_per_second for v in vehicles) / 5000, 1)
+            min(n / max(float(cfg.get("vehicle_count_scale", 50)), 1e-9), 1),
+            min((np.mean(speeds) if speeds else 0) /
+                max(float(cfg.get("speed_scale", 20)), 1e-9), 1),
+            min(wait / max(float(cfg.get("waiting_scale", 60)), 1e-9), 1),
+            stopped / max(n, 1),
+            min(sum(v.co2_mg_per_second for v in vehicles) /
+                max(float(cfg.get("co2_rate_scale", 5000)), 1e-9), 1)
         ], dtype=np.float32)
-        grid = np.clip(self.core.pollution.grid / 1000, 0, 1).astype(np.float32).ravel()
+        grid_scale = max(float(cfg.get("pollution_grid_scale", 1000)), 1e-9)
+        grid = np.clip(self.core.pollution.grid / grid_scale, 0, 1).astype(np.float32).ravel()
+        timer_scale = max(float(cfg.get("signal_timer_scale", 100)), 1e-9)
         return np.concatenate([scalars, grid, onehot,
-                               [min(remaining / 100, 1)]]).astype(np.float32)
+                               [min(remaining / timer_scale, 1)]]).astype(np.float32)
 
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
@@ -99,7 +126,7 @@ class EcoTwinEnv(gym.Env):
         self.traci.simulationStep()
         self.elapsed += 1
         vehicles, speeds, stopped = self._vehicles()
-        self.core.update(vehicles, timestep=1.0)
+        self.core.update(vehicles, timestep=self.step_length)
         return self._obs(vehicles, speeds, stopped), {
             "simulation_time_s": self.traci.simulation.getTime(),
             "vehicle_count": len(vehicles),
@@ -116,10 +143,16 @@ class EcoTwinEnv(gym.Env):
         state = logic.phases[phase].state
         green = ("G" in state or "g" in state) and "y" not in state.lower()
         if green and action in (1, 2):
-            remaining = max(1.0, self.traci.trafficlight.getNextSwitch(
+            remaining = max(0.0, self.traci.trafficlight.getNextSwitch(
                 self.tls_id) - self.traci.simulation.getTime())
-            duration = remaining + 5 if action == 1 else max(1, remaining - 5)
-            self.traci.trafficlight.setPhaseDuration(self.tls_id, duration)
+            extension = float(self.signal_cfg.get("green_extension_seconds", 5))
+            reduction = float(self.signal_cfg.get("green_reduction_seconds", 5))
+            minimum = float(self.signal_cfg.get("min_green_seconds", 1))
+            maximum = float(self.signal_cfg.get("max_green_seconds", 60))
+            duration = remaining + extension if action == 1 else remaining - reduction
+            self.traci.trafficlight.setPhaseDuration(
+                self.tls_id, min(max(duration, minimum), maximum)
+            )
 
         co2_g, waits = 0.0, []
         n, stopped = 0, 0
@@ -127,27 +160,31 @@ class EcoTwinEnv(gym.Env):
             self.traci.simulationStep()
             self.elapsed += 1
             vehicles, speeds, stopped = self._vehicles()
-            m = self.core.update(vehicles, timestep=1.0)
-            co2_g += m["step_co2_g"]
-            waits.append(m["average_waiting_time"])
+            metrics = self.core.update(vehicles, timestep=self.step_length)
+            co2_g += metrics["step_co2_g"]
+            waits.append(metrics["average_waiting_time"])
             n = len(vehicles)
-            if self.elapsed >= self.episode_seconds:
+            if self.elapsed * self.step_length >= self.episode_seconds:
                 break
 
         avg_wait = float(np.mean(waits)) if waits else 0.0
         queue_fraction = stopped / max(n, 1)
         hotspot = self.core.pollution.get_hotspot()["pollution_load_mg"]
-        reward, parts = calculate_reward(avg_wait, co2_g, hotspot, queue_fraction)
+        reward, parts = calculate_reward(avg_wait, co2_g, hotspot,
+                                         queue_fraction, config=self.config)
         vehicles, speeds, stopped = self._vehicles()
         obs = self._obs(vehicles, speeds, stopped)
-        info = {"simulation_time_s": self.traci.simulation.getTime(),
-                "vehicle_count": n, "step_co2_g": co2_g,
-                "average_waiting_time_s": avg_wait,
-                "queue_fraction": queue_fraction,
-                "hotspot_load_mg": hotspot,
-                "traffic_light_phase": self.traci.trafficlight.getPhase(self.tls_id),
-                **parts}
-        truncated = self.elapsed >= self.episode_seconds
+        info = {
+            "simulation_time_s": self.traci.simulation.getTime(),
+            "vehicle_count": n,
+            "step_co2_g": co2_g,
+            "average_waiting_time_s": avg_wait,
+            "queue_fraction": queue_fraction,
+            "hotspot_load_mg": hotspot,
+            "traffic_light_phase": self.traci.trafficlight.getPhase(self.tls_id),
+            **parts,
+        }
+        truncated = self.elapsed * self.step_length >= self.episode_seconds
         return obs, reward, False, truncated, info
 
     def close(self):

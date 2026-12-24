@@ -10,6 +10,8 @@ atmospheric concentration or a physically calibrated wind-dispersion model.
 from dataclasses import dataclass
 import numpy as np
 
+from config_loader import load_config
+
 
 @dataclass
 class VehicleData:
@@ -26,15 +28,27 @@ class PollutionGrid:
 
     def __init__(
         self,
-        rows=10,
-        cols=10,
-        diffusion=0.05,
-        decay=0.01,
-        x_min=0.0,
-        y_min=0.0,
-        x_max=1116.08,
-        y_max=823.8,
+        rows=None,
+        cols=None,
+        diffusion=None,
+        decay=None,
+        x_min=None,
+        y_min=None,
+        x_max=None,
+        y_max=None,
+        config=None,
     ):
+        cfg = config if config is not None else load_config()
+        pollution_cfg = cfg.get("pollution", {})
+        rows = pollution_cfg.get("grid_rows", 10) if rows is None else rows
+        cols = pollution_cfg.get("grid_cols", 10) if cols is None else cols
+        diffusion = pollution_cfg.get("diffusion", 0.05) if diffusion is None else diffusion
+        decay = pollution_cfg.get("decay", 0.01) if decay is None else decay
+        x_min = pollution_cfg.get("x_min", 0.0) if x_min is None else x_min
+        y_min = pollution_cfg.get("y_min", 0.0) if y_min is None else y_min
+        x_max = pollution_cfg.get("x_max", 1116.08) if x_max is None else x_max
+        y_max = pollution_cfg.get("y_max", 823.8) if y_max is None else y_max
+        rows, cols = int(rows), int(cols)
         if rows <= 0 or cols <= 0:
             raise ValueError("rows and cols must be positive.")
         if not 0.0 <= diffusion <= 1.0:
@@ -110,15 +124,17 @@ class EcoTwinEnvironment:
 
     def __init__(
         self,
-        rows=10,
-        cols=10,
-        diffusion=0.05,
-        decay=0.01,
-        x_min=0.0,
-        y_min=0.0,
-        x_max=1116.08,
-        y_max=823.8,
+        rows=None,
+        cols=None,
+        diffusion=None,
+        decay=None,
+        x_min=None,
+        y_min=None,
+        x_max=None,
+        y_max=None,
+        config=None,
     ):
+        cfg = config if config is not None else load_config()
         self.pollution = PollutionGrid(
             rows=rows,
             cols=cols,
@@ -128,6 +144,7 @@ class EcoTwinEnvironment:
             y_min=y_min,
             x_max=x_max,
             y_max=y_max,
+            config=cfg,
         )
         self.vehicles = []
         self.cumulative_co2_mg = 0.0

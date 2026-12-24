@@ -11,9 +11,8 @@ import os
 import sys
 from pathlib import Path
 
+from config_loader import load_config, resolve_project_path
 from ecotwin_core import EcoTwinEnvironment, VehicleData
-
-DEFAULT_CONFIG = Path("2026-12-19-12-11-58/osm.sumocfg")
 
 
 def load_traci():
@@ -48,26 +47,31 @@ def collect_vehicles(traci):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default=str(DEFAULT_CONFIG))
+    parser.add_argument("--config", default=None,
+                        help="Optional SUMO config override; defaults to configs/ecotwin.toml.")
     parser.add_argument("--steps", type=int, default=300)
     parser.add_argument("--gui", action="store_true")
-    parser.add_argument("--output", default="outputs/ecotwin_metrics.csv")
+    parser.add_argument("--output", default=None)
     args = parser.parse_args()
 
-    config_path = Path(args.config)
+    app_config = load_config()
+    sim_cfg = app_config.get("simulation", {})
+    output_cfg = app_config.get("outputs", {})
+    config_path = resolve_project_path(args.config or sim_cfg.get("sumo_config"))
     if not config_path.is_file():
         raise FileNotFoundError(f"SUMO config not found: {config_path}")
     if args.steps <= 0:
         raise ValueError("--steps must be greater than zero.")
 
     traci = load_traci()
-    binary = "sumo-gui" if args.gui else "sumo"
-    env = EcoTwinEnvironment()
+    binary = "sumo-gui" if (args.gui or sim_cfg.get("gui", False)) else "sumo"
+    env = EcoTwinEnvironment(config=app_config)
 
-    output_path = Path(args.output)
+    output_path = resolve_project_path(args.output or output_cfg.get("metrics_file", "outputs/ecotwin_metrics.csv"))
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    traci.start([binary, "-c", str(config_path), "--no-step-log", "true"])
+    traci.start([binary, "-c", str(config_path), "--step-length",
+                 str(sim_cfg.get("step_length_seconds", 1.0)), "--no-step-log", "true"])
     try:
         with output_path.open("w", newline="", encoding="utf-8") as file:
             fields = [

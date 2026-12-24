@@ -1,1 +1,7 @@
-ET/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+outputs/training_logs/
+models/*.zip
+models/*.pt

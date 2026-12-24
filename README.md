@@ -1,165 +1,104 @@
-# EcoTwin --- Reinforcement Learning for Urban Carbon Dispersal
+# EcoTwin — Reinforcement Learning for Urban Carbon Dispersal
 
-> A research prototype exploring how traffic-signal control can balance
-> road efficiency with localized air-pollution exposure.
+EcoTwin is a research prototype exploring how traffic-signal control can balance road
+efficiency with localized air-pollution exposure. SUMO supplies simulated traffic and
+vehicle emission estimates; the pollution grid is a simplified spatial estimate, not a
+physically calibrated atmospheric model.
 
-## Overview
+## Project structure
 
-Most traffic-signal optimization systems focus primarily on reducing
-vehicle waiting time and congestion. **EcoTwin** explores a broader
-objective: coordinating traffic signals while also considering vehicle
-emissions and the movement of pollution across an urban road network.
+```text
+Eco Twin/
+├── configs/
+│   └── ecotwin.toml          # Central settings for the whole project
+├── config_loader.py          # Shared TOML loader and path resolver
+├── ecotwin_core.py           # Vehicle metrics and pollution grid
+├── ecotwin_env.py            # Gymnasium environment and signal actions
+├── reward_function.py        # Configurable multi-objective reward
+├── live_simulation.py        # SUMO metrics collection
+├── live_simulation_with_grid.py
+├── sumo_bridge.py            # Read-only SUMO/TraCI snapshot bridge
+├── generate_routes.py        # SUMO randomTrips wrapper
+├── visualize_emissions.py    # CSV and pollution-grid plots
+├── models/                   # PPO model output location
+├── outputs/                  # Metrics, logs, and plots
+└── 2026-12-19-12-11-58/      # Existing SUMO network and scenario files
+```
 
-The project uses a simulated city to study whether a
-reinforcement-learning (RL) controller can reduce congestion and
-emissions while limiting local pollution hotspots.
+Existing Python files remain in the project root in this first refactor. This deliberately
+avoids breaking imports and SUMO paths while central configuration is introduced.
 
-## Problem Statement
+## Central configuration
 
-Traffic queues and stop-and-go driving can increase vehicle emissions
-around busy intersections. Optimizing signals for traffic flow alone may
-overlook the environmental impact on nearby areas.
+Edit `configs/ecotwin.toml` to change simulation timing, SUMO scenario, traffic-light
+adjustments, pollution-grid settings, reward weights and normalization, observation
+scales, route-generation defaults, output paths, and planned PPO hyperparameters.
 
-EcoTwin aims to model this trade-off by combining traffic simulation,
-emission estimates, a simplified pollution-dispersal model, and an
-RL-based traffic-signal controller.
+All current scripts load the same file through `config_loader.py`. Relative paths are
+resolved from the project root, so commands can be run from the project directory without
+depending on the shell's current working directory.
 
-## How It Works
+Python 3.11 or newer is required for the built-in `tomllib` module.
 
-1.  **Traffic simulation --- SUMO**\
-    SUMO (Simulation of Urban MObility) models the road network,
-    vehicles, routes, and traffic lights. TraCI provides a way to
-    interact with and collect data from the running simulation.
+## Setup
 
-2.  **Emission and pollution estimation**\
-    Vehicle-level emission estimates are collected from the simulation.
-    A separate, simplified spatial model estimates how pollution may
-    accumulate and move between nearby grid cells. This is an
-    approximation, not a full atmospheric or CFD model.
+1. Install Python dependencies:
 
-3.  **Reinforcement-learning environment**\
-    A Gymnasium-compatible environment converts traffic and pollution
-    measurements into observations, accepts traffic-signal actions, and
-    calculates rewards.
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
 
-4.  **PPO traffic-signal controller**\
-    A Proximal Policy Optimization (PPO) agent learns signal-control
-    policies using a reward that can account for traffic delay,
-    emissions, and local pollution concentration.
+2. Install SUMO and set `SUMO_HOME` to its installation directory.
+3. Confirm that `SUMO_HOME\tools` exists and that the configured SUMO scenario exists.
+4. Run commands from the project root.
 
-5.  **Backend and live dashboard**\
-    FastAPI and WebSockets are planned to expose and stream simulation
-    state to a React dashboard, where traffic, signal phases, and
-    pollution estimates can be visualized.
+## Run the simulation
 
-## Intended Features
+```powershell
+python live_simulation.py --steps 300
+python live_simulation_with_grid.py --steps 300
+python visualize_emissions.py
+python sumo_bridge.py --steps 100
+python generate_routes.py
+```
 
--   Simulated urban road network and traffic intersections
--   Vehicle movement, queue, speed, and waiting-time metrics
--   Vehicle emission estimates from SUMO
--   Grid-based pollution concentration visualization
--   PPO-based traffic-signal control
--   Comparison against fixed-time traffic signals
--   Live dashboard for traffic and environmental indicators
+Optional command-line arguments override relevant TOML defaults. For example:
 
-## Technology Stack
+```powershell
+python live_simulation.py --gui --steps 300
+python live_simulation.py --config "path/to/alternate.sumocfg" --output "outputs/test.csv"
+```
 
-  -----------------------------------------------------------------------
-  Component               Technology              Role
-  ----------------------- ----------------------- -----------------------
-  Traffic simulation      SUMO                    Simulates roads,
-                                                  vehicles, and signals
+## RL environment smoke test
 
-  Simulation interface    TraCI                   Controls SUMO and
-                                                  retrieves simulation
-                                                  data
+```powershell
+python ecotwin_env.py
+```
 
-  RL environment          Gymnasium               Defines observations,
-                                                  actions, and rewards
+This runs random actions as an environment smoke test; it is not PPO training.
 
-  RL algorithm            PPO                     Learns traffic-signal
-                                                  policies
+## PPO status
 
-  RL framework            Ray RLlib (planned)     Training and experiment
-                                                  management
+PPO hyperparameters are stored centrally under `[training]` in `configs/ecotwin.toml`.
+A dedicated PPO trainer is not included in this refactor because the existing uploaded
+project did not contain a training implementation. The selected RL framework, vectorized
+environment strategy, checkpointing, and evaluation workflow should be implemented and
+tested as a separate training module before claiming that PPO training is available.
 
-  Pollution model         Python, NumPy           Simplified spatial
-                                                  dispersal approximation
+## Evaluation plan
 
-  Backend                 FastAPI                 API and simulation
-                                                  orchestration
+EcoTwin should be evaluated against a fixed-time traffic-signal baseline. Useful metrics
+include average waiting time, travel time, queue length, total estimated CO2 emissions,
+peak estimated pollution-grid load, and hotspot duration/frequency.
 
-  Real-time updates       WebSockets              Streams live simulation
-                                                  state
+## Important limitations
 
-  Frontend                React                   Dashboard interface
-
-  Geospatial              Deck.gl / Leaflet       Traffic and pollution
-  visualization                                   map layers
-  -----------------------------------------------------------------------
-
-## Evaluation Plan
-
-EcoTwin will be evaluated against a fixed-time signal baseline. Where
-useful, a traffic-only RL policy can also be included to isolate the
-effect of adding environmental objectives.
-
-Candidate metrics:
-
--   Average vehicle waiting time
--   Average travel time and queue length
--   Total estimated CO₂ emissions
--   Peak estimated pollution concentration
--   Duration and frequency of localized pollution hotspots
-
-The goal is to study the trade-off between mobility and environmental
-indicators, not to assume that improving one automatically improves the
-other.
-
-## Project Status
-
-**Initial development / prototype.** The architecture and evaluation
-approach are being established. Features described as planned or
-intended should not be interpreted as already implemented.
-
-## Getting Started
-
-The setup instructions will be added once the initial repository
-structure and dependency versions are finalized.
-
-At a high level, the development workflow is:
-
-1.  Install SUMO and verify that TraCI can connect to it.
-2.  Build a small road network and define vehicle routes and traffic
-    demand.
-3.  Run the simulation and validate the traffic and emission data.
-4.  Implement and test the simplified pollution model.
-5.  Wrap the simulation in a Gymnasium environment.
-6.  Train and evaluate a PPO controller against a fixed-time baseline.
-7.  Add the FastAPI/WebSocket service and dashboard.
-
-## Important Notes and Limitations
-
--   SUMO provides traffic simulation and emission estimates; it does
-    not, by itself, provide a physically complete urban
-    atmospheric-dispersion simulation.
--   The initial pollution grid is intended as a simplified prototype
-    model. Real-world air quality depends on meteorology, street
-    geometry, chemistry, background pollution, and other factors.
--   Simulated results are not a substitute for measured air-quality data
-    or validated environmental modelling.
--   The reward weights and constraints should be documented and tested
-    because they influence the trade-off between traffic and
-    environmental outcomes.
-
-## Contributing
-
-Contributions, feedback, and suggestions on traffic modelling, emission
-estimation, reinforcement learning, and urban air-quality modelling are
-welcome. Please open an issue to discuss substantial changes before
-submitting a pull request.
-
-## License
-
-A license has not yet been selected. Until one is added to this
-repository, all rights remain with the project authors.
+- SUMO's vehicle CO2 output is an emission estimate, not a direct air-quality measurement.
+- The grid stores an illustrative accumulated CO2 mass load per cell, not atmospheric
+  concentration. Diffusion and decay are simplified assumptions.
+- Reward weights and normalization values are initial settings and require baseline
+  measurement and calibration.
+- A reduction in waiting time does not automatically imply a reduction in emissions or
+  pollution exposure; report each metric separately.
+- Simulation results are not a substitute for measured air-quality data or validated
+  environmental modelling.

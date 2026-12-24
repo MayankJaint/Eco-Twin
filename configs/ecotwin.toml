@@ -1,0 +1,75 @@
+[project]
+name = "EcoTwin"
+version = "1.0.0"
+seed = 42
+
+[simulation]
+sumo_config = "2026-12-19-12-11-58/osm.sumocfg"
+gui = false
+step_length_seconds = 1.0
+control_interval = 5
+episode_seconds = 600
+tls_id = "cluster_10287056976_10287057006_25664779_25664841_#4more"
+
+[traffic_light]
+green_extension_seconds = 5.0
+green_reduction_seconds = 5.0
+min_green_seconds = 1.0
+max_green_seconds = 60.0
+
+[pollution]
+grid_rows = 10
+grid_cols = 10
+diffusion = 0.05
+decay = 0.01
+x_min = 0.0
+y_min = 0.0
+x_max = 1116.08
+y_max = 823.8
+
+[reward]
+waiting_weight = 0.35
+co2_weight = 0.30
+hotspot_weight = 0.25
+queue_weight = 0.10
+
+[reward.normalization]
+waiting_seconds = 60.0
+co2_grams = 1.0
+hotspot_mg = 1000.0
+
+[observation]
+vehicle_count_scale = 50.0
+speed_scale = 20.0
+waiting_scale = 60.0
+co2_rate_scale = 5000.0
+pollution_grid_scale = 1000.0
+signal_timer_scale = 100.0
+phase_slots = 8
+
+[routes]
+network_file = "2026-12-19-12-11-58/osm.net.xml.gz"
+output_file = "2026-12-19-12-11-58/generated.rou.xml"
+vehicles = 500
+period_seconds = 2.0
+begin_seconds = 0.0
+end_seconds = 3600.0
+
+[outputs]
+metrics_file = "outputs/ecotwin_metrics.csv"
+grid_file = "outputs/pollution_grids.npz"
+plot_dir = "outputs/plots"
+model_dir = "models"
+training_log_dir = "outputs/training_logs"
+
+[training]
+algorithm = "PPO"
+framework = "to_be_selected"
+total_timesteps = 100000
+learning_rate = 0.0003
+gamma = 0.99
+gae_lambda = 0.95
+clip_range = 0.2
+batch_size = 64
+n_steps = 2048
+seed = 42

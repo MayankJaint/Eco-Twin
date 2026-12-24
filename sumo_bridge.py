@@ -26,6 +26,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from config_loader import load_config, resolve_project_path
+
 
 def load_traci():
     """Import TraCI, adding SUMO's tools folder when SUMO_HOME is set."""
@@ -119,17 +121,21 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Collect live traffic and CO2 data from SUMO."
     )
-    parser.add_argument("--config", required=True, type=Path,
-                        help="Path to a SUMO .sumocfg file.")
+    parser.add_argument("--config", type=Path, default=None,
+                        help="Optional SUMO .sumocfg override; defaults to TOML.")
     parser.add_argument("--steps", type=int, default=100,
                         help="Number of simulation steps (default: 100).")
-    parser.add_argument("--step-length", type=float, default=1.0,
-                        help="Simulation step length in seconds (default: 1.0).")
+    parser.add_argument("--step-length", type=float, default=None,
+                        help="Optional simulation step length override.")
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     args = parse_args()
-    if args.steps <= 0 or args.step_length <= 0:
+    cfg = load_config()
+    sim_cfg = cfg.get("simulation", {})
+    config_path = resolve_project_path(args.config or sim_cfg.get("sumo_config"))
+    step_length = args.step_length or float(sim_cfg.get("step_length_seconds", 1.0))
+    if args.steps <= 0 or step_length <= 0:
         raise SystemExit("--steps and --step-length must be greater than zero.")
-    run_simulation(args.config, args.steps, args.step_length)
+    run_simulation(config_path, args.steps, step_length)

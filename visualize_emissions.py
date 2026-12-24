@@ -5,14 +5,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from config_loader import load_config, resolve_project_path
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--metrics", default="outputs/ecotwin_metrics.csv")
-    parser.add_argument("--grids", default="outputs/pollution_grids.npz")
-    parser.add_argument("--output-dir", default="outputs/plots")
+    parser.add_argument("--metrics", default=None)
+    parser.add_argument("--grids", default=None)
+    parser.add_argument("--output-dir", default=None)
     args = parser.parse_args()
-    metrics_path = Path(args.metrics)
+    output_cfg = load_config().get("outputs", {})
+    metrics_path = resolve_project_path(args.metrics or output_cfg.get("metrics_file", "outputs/ecotwin_metrics.csv"))
     if not metrics_path.is_file():
         raise FileNotFoundError(f"Metrics file not found: {metrics_path}. Run live_simulation_with_grid.py first.")
     data = pd.read_csv(metrics_path)
@@ -23,7 +26,7 @@ def main():
         raise ValueError(f"Metrics CSV missing columns: {sorted(missing)}")
     if data.empty:
         raise ValueError("Metrics CSV contains no records.")
-    out = Path(args.output_dir)
+    out = resolve_project_path(args.output_dir or output_cfg.get("plot_dir", "outputs/plots"))
     out.mkdir(parents=True, exist_ok=True)
     t = data["simulation_time_s"]
 
@@ -42,7 +45,7 @@ def main():
         plt.show()
         plt.close(fig)
 
-    grids_path = Path(args.grids)
+    grids_path = resolve_project_path(args.grids or output_cfg.get("grid_file", "outputs/pollution_grids.npz"))
     if grids_path.is_file():
         with np.load(grids_path) as archive:
             grids, times = archive["grids"], archive["times"]
