@@ -7,7 +7,7 @@ EcoTwin is an urban planning and environmental monitoring project that uses a si
 
 The dashboard displays areas with high carbon concentration using a pollution heatmap. An active Reinforcement Learning agent dynamically adjusts traffic light phases to improve traffic flow and help disperse pollution.
 
-## Project Objectives
+##Project Objectives
 
 - Monitor pollution levels in a simulated city.
 - Visualize high pollution areas using a heatmap.
@@ -15,12 +15,12 @@ The dashboard displays areas with high carbon concentration using a pollution he
 - Reduce traffic congestion.
 - Support smarter and more sustainable urban planning.
 
-## Key Features
+##Key Features
 
-- Interactive city grid dashboard.
-- Carbon concentration visualization.
-- Pollution heatmap.
-- Reinforcement Learning-based traffic signal optimization.
+1.Interactive city grid dashboard.
+2. Carbon concentration visualization.
+3.Pollution heatmap.
+4.Reinforcement Learning-based traffic signal optimization.
 
 ## Technologies Used
 
