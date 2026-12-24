@@ -11,9 +11,11 @@ This module compares two traffic-control scenarios:
 
 It reads simulation measurements from a CSV file, calculates percentage changes, creates charts, and writes a summary report.
 
-> **Important:** The included CSV contains illustrative demonstration values only. They are not real SUMO results and must not be presented as experimental findings. Replace them with actual measurements from your team's simulation before reporting results.
+> **Important:**
+> The included CSV contains illustrative demonstration values only. They are not real SUMO results and must not be presented as experimental findings. Replace them with actual measurements from your team's simulation before reporting results.
 
 ### Where this fits in the EcoTwin project##
+
 
 ##The project README describes:
 1. SUMO traffic simulation
@@ -25,9 +27,9 @@ It reads simulation measurements from a CSV file, calculates percentage changes,
 This evaluation module is an additional analysis component. It does not replace any of those components and does not train the PPO controller.
 
 ## Folder structure
-
 ``##`text
-ecotwin-evaluation-module/
+
+@ecotwin-evaluation-module/
 ├── data/
 │   └── sample_results.csv
 ├── outputs/
@@ -40,7 +42,6 @@ ecotwin-evaluation-module/
 ```
 
 ## 1. Requirements
-
 - Python 3.9 or newer
 - pip
 - A terminal / command prompt
