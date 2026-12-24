@@ -1,0 +1,4 @@
+pandas
+streamlite
+plotly
+data area
