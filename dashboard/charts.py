@@ -9,13 +9,13 @@ def show_dashboard(df):
 
     st.subheader("Urban Pollution Monitoring")
 
-    st.write("Pollution Dataset Overview")
+    st.write("Pollution Dataset view")
 
     st.dataframe(df, use_container_width=True)
 
     numeric_columns = df.select_dtypes(
-        include="number"
-    ).columns.tolist()
+    include="number").
+    columns.tolist()
 
     if numeric_columns:
 
