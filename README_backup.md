@@ -1,11 +1,10 @@
 # EcoTwin – Performance Evaluation and Result Visualization
 
-This repository contains a starter module for evaluating the EcoTwin urban traffic-signal research prototype.
+This repository contains a starter module for evaluating the EcoTwin urban traffic-signal research prototype.dashboard is verified in interactive manner to attract the ecotwin adaptive controller.
 
 ## Your responsibility
 
 This module compares two traffic-control scenarios:
-
 - `Baseline`: conventional/fixed-time traffic signals
 - `EcoTwin`: the adaptive EcoTwin controller
 
@@ -15,7 +14,6 @@ It reads simulation measurements from a CSV file, calculates percentage changes,
 > The included CSV contains illustrative demonstration values only. They are not real SUMO results and must not be presented as experimental findings. Replace them with actual measurements from your team's simulation before reporting results.
 
 ### Where this fits in the EcoTwin project##
-
 
 ##The project README describes:
 1. SUMO traffic simulation
@@ -72,8 +70,8 @@ Install packages:
 pip install -r requirements.txt
 ```
 
-Run the evaluation:
 
+Run the evaluation:
 ```bash
 python evaluate.py --input data/sample_results.csv --output-dir outputs
 ```
