@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-24T09:58:33.600371+05:30 by Eclipse SUMO sumo 1.29.0
+<!-- generated on 2026-12-25T22:13:52.786000+05:30 by Eclipse SUMO sumo 1.29.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
-        <net-file value="2026-12-19-12-11-58\osm.net.xml.gz"/>
-        <route-files value="2026-12-19-12-11-58\osm.passenger.trips.xml,2026-12-19-12-11-58\osm_pt.rou.xml"/>
-        <additional-files value="2026-12-19-12-11-58\osm.poly.xml.gz,2026-12-19-12-11-58\osm_stops.add.xml,2026-12-19-12-11-58\output.add.xml"/>
+        <net-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.net.xml.gz"/>
+        <route-files value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.passenger.trips.xml,C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm_pt.rou.xml"/>
+        <additional-files value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.poly.xml.gz,C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm_stops.add.xml,C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\output.add.xml"/>
     </input>
 
     <output>
-        <tripinfo-output value="2026-12-19-12-11-58\tripinfos.xml"/>
-        <stop-output value="2026-12-19-12-11-58\stopinfos.xml"/>
-        <statistic-output value="2026-12-19-12-11-58\stats.xml"/>
+        <tripinfo-output value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\tripinfos.xml"/>
+        <stop-output value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\stopinfos.xml"/>
+        <statistic-output value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\stats.xml"/>
     </output>
+
+    <time>
+        <step-length value="1.0"/>
+    </time>
 
     <processing>
         <ignore-route-errors value="true"/>
@@ -32,21 +36,19 @@
     </report>
 
     <traci_server>
-        <remote-port value="64273"/>
+        <remote-port value="60705"/>
     </traci_server>
 
     <random_number>
-        <seed value="42"/>
+        <seed value="123"/>
     </random_number>
 
     <gui_only>
-        <gui-settings-file value="2026-12-19-12-11-58\osm.view.xml"/>
+        <gui-settings-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.view.xml"/>
     </gui_only>
 
 </sumoConfiguration>
 -->
 
 <stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
-    <stopinfo id="pt_bus_100:1.0" type="pt_bus" lane="461526152#1_0" pos="50.73" parking="0" started="22.00" ended="58.00" delay="0.00" busStop="3869306771" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-    <stopinfo id="pt_bus_147:0.0" type="pt_bus" lane="-1127602336#1_0" pos="18.96" parking="0" started="24.00" ended="59.00" delay="0.00" busStop="-3869306773" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
 </stops>
