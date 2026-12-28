@@ -5,20 +5,22 @@ This repository contains a starter module for evaluating the EcoTwin urban traff
 ## Your responsibility
 
 This module compares two traffic-control scenarios:
-- `Baseline`: conventional/fixed-time traffic signals
-- `EcoTwin`: the adaptive EcoTwin controller
+-'Baseline`: conventional/fixed-time traffic signals
+-'EcoTwin`: the adaptive EcoTwin controller
 
 It reads simulation measurements from a CSV file, calculates percentage changes, creates charts, and writes a summary report.
 
-> **Important:**
+> ** Important: **
 > The included CSV contains illustrative demonstration values only. They are not real SUMO results and must not be presented as experimental findings. Replace them with actual measurements from your team's simulation before reporting results.
 
-### Where this fits in the EcoTwin project##
+###Where this fits in the EcoTwin project##
 
 ##The project README describes:
 1. SUMO traffic simulation
-2. Vehicle-level emission estimates and a simplified spatial pollution-dispersal model
-3. A Gymnasium-compatible reinforcement-learning environment
+2. Vehicle-level emission estimates and a
+   simplified spatial pollution-dispersal model
+3.A Gymnasium-compatiblereinforcement-learning
+  environment
 4. A PPO traffic-signal controller
 5. A FastAPI/WebSocket backend and React dashboard
 
@@ -53,7 +55,6 @@ python -m venv .venv
 ```
 
 ## Activate the environment:
-
 **Windows**
 ```bash
 .venv\Scripts\activate
@@ -65,11 +66,9 @@ source .venv/bin/activate
 ```
 
 Install packages:
-
 ```bash
 pip install -r requirements.txt
 ```
-
 
 Run the evaluation:
 ```bash
