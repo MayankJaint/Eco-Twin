@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T22:13:52.785249+05:30 by Eclipse SUMO sumo 1.29.0
+<!-- generated on 2026-12-28T15:16:30.218225+05:30 by Eclipse SUMO sumo 1.29.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -36,12 +36,8 @@
     </report>
 
     <traci_server>
-        <remote-port value="60705"/>
+        <remote-port value="54975"/>
     </traci_server>
-
-    <random_number>
-        <seed value="123"/>
-    </random_number>
 
     <gui_only>
         <gui-settings-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.view.xml"/>

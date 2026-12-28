@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T22:13:52.786000+05:30 by Eclipse SUMO sumo 1.29.0
+<!-- generated on 2026-12-28T15:16:30.219168+05:30 by Eclipse SUMO sumo 1.29.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -36,12 +36,8 @@
     </report>
 
     <traci_server>
-        <remote-port value="60705"/>
+        <remote-port value="54975"/>
     </traci_server>
-
-    <random_number>
-        <seed value="123"/>
-    </random_number>
 
     <gui_only>
         <gui-settings-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.view.xml"/>
@@ -51,4 +47,7 @@
 -->
 
 <stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
+    <stopinfo id="pt_bus_100:1.0" type="pt_bus" lane="461526152#1_0" pos="50.73" parking="0" started="21.00" ended="58.00" delay="0.00" busStop="3869306771" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_147:0.0" type="pt_bus" lane="-1127602336#1_0" pos="18.97" parking="0" started="23.00" ended="59.00" delay="0.00" busStop="-3869306773" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_bus_100:0.0" type="pt_bus" lane="169195795_0" pos="52.41" parking="0" started="47.00" ended="74.00" delay="0.00" busStop="271296293" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
 </stops>

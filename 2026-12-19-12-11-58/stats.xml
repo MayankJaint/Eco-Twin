@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T22:13:52.786499+05:30 by Eclipse SUMO sumo 1.29.0
+<!-- generated on 2026-12-28T15:16:30.219782+05:30 by Eclipse SUMO sumo 1.29.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -36,12 +36,8 @@
     </report>
 
     <traci_server>
-        <remote-port value="60705"/>
+        <remote-port value="54975"/>
     </traci_server>
-
-    <random_number>
-        <seed value="123"/>
-    </random_number>
 
     <gui_only>
         <gui-settings-file value="C:\Users\HP\Desktop\projects docs\Eco Twin\2026-12-19-12-11-58\osm.view.xml"/>
@@ -51,8 +47,8 @@
 -->
 
 <statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
-    <performance clockBegin="517388.18" clockEnd="517388.46" clockDuration="0.29" traciDuration="0.00" realTimeFactor="3.50" vehicleUpdatesPerSecond="3.50" personUpdatesPerSecond="0.00" begin="0.00" end="1.00" duration="1.00"/>
-    <vehicles loaded="2" inserted="1" running="1" waiting="0"/>
+    <performance clockBegin="95995.52" clockEnd="95996.32" clockDuration="0.80" traciDuration="0.22" realTimeFactor="101.25" vehicleUpdatesPerSecond="387.50" personUpdatesPerSecond="0.00" begin="0.00" end="81.00" duration="81.00"/>
+    <vehicles loaded="10" inserted="5" running="5" waiting="0"/>
     <teleports total="0" jam="0" yield="0" wrongLane="0"/>
     <safety collisions="0" emergencyStops="0" emergencyBraking="0"/>
     <persons loaded="0" running="0" jammed="0"/>

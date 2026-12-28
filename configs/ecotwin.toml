@@ -34,9 +34,9 @@ hotspot_weight = 0.25
 queue_weight = 0.10
 
 [reward.normalization]
-waiting_seconds = 60.0
-co2_grams = 1.0
-hotspot_mg = 1000.0
+waiting_seconds = 5
+co2_grams = 100
+hotspot_mg = 100000.0
 
 [observation]
 vehicle_count_scale = 50.0
