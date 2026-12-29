@@ -1,14 +1,17 @@
-
 import streamlit as st
 import plotly.express as px
 
 
 def show_heatmap(df):
 
-    st.subheader("🌍 Pollution Correlation Heatmap")
+    
+   st.subheader("🌍 Pollution Correlation 
+   Heatmap")
     numeric_df = df.select_dtypes(
         include="number"
     )
+
+   
 
     if numeric_df.shape[1] >= 2:
         fig = px.imshow(
@@ -22,5 +25,5 @@ def show_heatmap(df):
             use_container_width=True
         )
 
-    else:
+   else:
         st.info("At least two numerical columns are required.")
